@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Swing &amp; Sweet – Leveling and cleanup for Lindy Hop, Balboa and blues DJs</title>
-<meta name="description" content="Swing & Sweet is a Mac app for Lindy Hop, Balboa, Charleston and blues DJs: old 78s and modern remasters at one level, the clicks and hiss of worn records reduced as they play, harsh brass softened, and a DJ player for your own files.">
+<title>Swing &amp; Sweet – Even levels and less noise for swing and blues DJs</title>
+<meta name="description" content="Swing & Sweet is a Mac app for Lindy Hop, Balboa and blues DJs. It evens out the level between old and new records, takes down clicks, crackle and hiss while they play, and has a DJ player for your own files.">
 <meta property="og:title" content="Swing & Sweet">
-<meta property="og:description" content="Every record at one level, cleaned as it plays. For Lindy Hop, Balboa and blues DJs, on the Mac.">
+<meta property="og:description" content="Old and new records at an even level, with less noise. For Lindy Hop, Balboa and blues DJs, on the Mac.">
 <meta property="og:image" content="https://cmbjorn.github.io/swingandsweet/images/player.jpg">
 <link rel="icon" href="images/icon.png">
 <style>
@@ -117,6 +117,7 @@
   .center .intro { margin-left: auto; margin-right: auto; }
   h3 { font-size: 20px; line-height: 1.3; margin: 0 0 8px; }
   p { margin: 0 0 14px; }
+  h1, h2 { text-wrap: balance; }
 
   /* Before / after */
   .ba { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
@@ -132,17 +133,6 @@
 
   /* Inside a track */
   .inside { margin-top: 18px; background: var(--surface); border: 1px solid var(--rule); border-radius: 18px; padding: 26px 28px 10px; box-shadow: var(--shadow); }
-  /* Against ReplayGain */
-  .vs { margin-top: 18px; background: var(--surface); border: 1px solid var(--rule); border-radius: 18px; padding: 26px 28px 18px; box-shadow: var(--shadow); }
-  .vs h3 { font: 600 24px/1.25 ui-serif, "New York", Georgia, serif; margin: 0 0 6px; }
-  .vs > p { color: var(--muted); margin: 0 0 16px; max-width: 46em; }
-  .vs table { width: 100%; border-collapse: collapse; font-size: 15px; }
-  .vs th { text-align: left; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 0 12px 10px 0; }
-  .vs th:not(:first-child), .vs td:not(:first-child) { text-align: center; width: 22%; }
-  .vs td { padding: 11px 12px 11px 0; border-top: 1px solid var(--rule); vertical-align: top; }
-  .vs td small { display: block; color: var(--muted); font-size: 13px; }
-  .vs .yes { color: var(--accent); font-weight: 700; }
-  .vs .no { color: var(--muted); }
   .inside-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 10px 24px; margin-bottom: 10px; }
   .inside .label { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
   .inside h3 { margin: 0; font: 600 clamp(21px, 2.6vw, 26px)/1.2 ui-serif, "New York", Georgia, serif; }
@@ -166,19 +156,16 @@
   /* Features */
   .feature { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; margin: 0 0 88px; }
   .feature.flip > figure { order: 2; }
-  .feature.narrow { grid-template-columns: 1fr 240px; }
   .feature figure { margin: 0; }
   .inside + .feature { margin-top: 72px; }
   .feature.solo { align-items: start; }
   .feature.solo ul { margin-top: 0; }
-  section > .feature:last-child, section > .listen:last-child { margin-bottom: 0; }
-  #room .feature.narrow { align-items: start; margin-top: 28px; }
-  .feature.narrow + .vs { margin-top: -40px; }
+  section > .feature:last-child { margin-bottom: 0; }
   .feature figure img { display: block; border-radius: 14px; box-shadow: var(--shadow); }
   .feature .text p { color: var(--muted); font-size: 17px; }
   /* Before and after: one clip at a time, switched in place */
   .listen { background: var(--surface); border: 1px solid var(--rule); border-radius: 18px; box-shadow: var(--shadow);
-    padding: 26px 28px; margin: -48px 0 88px; }
+    padding: 26px 28px; margin: 28px 0 0; text-align: left; }
   .listen h3 { margin: 0 0 4px; font-size: 20px; }
   .listen .sub { margin: 0 0 18px; color: var(--muted); font-size: 15px; }
   .listen .row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
@@ -193,8 +180,28 @@
   .listen .track { flex: 1 1 200px; min-width: 160px; height: 6px; border-radius: 3px; background: var(--rule); overflow: hidden; cursor: pointer; }
   .listen .track span { display: block; height: 100%; width: 0; background: var(--amber); }
   .listen .time { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 14px; min-width: 44px; text-align: right; }
-  .listen .fine { margin: 16px 0 0; color: var(--muted); font-size: 13px; }
-  @media (max-width: 640px) { .listen { padding: 20px 16px; margin-top: -40px; } .listen .track { flex-basis: 100%; } }
+  .listen .fine { margin: 16px 0 0; color: var(--muted); font-size: 13px; max-width: none; }
+  .records { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 0 0 24px; }
+  .records button { display: flex; flex-direction: column; justify-content: flex-start; }
+  .records button { text-align: left; border: 1px solid var(--rule); border-radius: 14px; background: var(--bg); color: var(--text);
+    font: inherit; padding: 13px 15px 12px; cursor: pointer; }
+  .records button i { display: block; font-size: 11.5px; font-weight: 700; line-height: 1.3; font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin: 0 0 5px; }
+  .records button b { display: block; font: 600 17px/1.25 ui-serif, "New York", Georgia, serif; }
+  .records button span { display: block; color: var(--muted); font-size: 13.5px; line-height: 1.4; margin-top: 3px; }
+  .records button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 1px var(--accent); }
+  .records button[aria-pressed="true"] span { color: var(--text); }
+  .about { border-top: 1px solid var(--rule); margin-top: 22px; padding-top: 18px; }
+  .about p { font-size: 15.5px; color: var(--muted); max-width: 52em; margin: 0 0 12px; }
+  .about .who { color: var(--text); }
+  @media (max-width: 900px) { .records { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) {
+    .listen { padding: 20px 16px; }
+    .listen .track { flex-basis: 100%; }
+    .listen .switch button { padding: 11px 12px; font-size: 14px; }
+    .records { gap: 8px; }
+    .records button { padding: 11px 12px; }
+    .records button b { font-size: 15.5px; }
+  }
   .feature ul { list-style: none; padding: 0; margin: 18px 0 0; }
   .feature li { position: relative; padding: 0 0 10px 30px; color: var(--muted); }
   .feature li strong { color: var(--text); }
@@ -224,7 +231,7 @@
   .band .intro { color: var(--dark-muted); }
   .band .kicker { color: #ffa64d; }
   .band .big { display: block; width: 100%; border-radius: 14px; box-shadow: 0 30px 80px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .07); margin: 0 0 24px; }
-  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
   .tile { border-radius: 16px; padding: 20px 20px 6px; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .08); }
   .tile h3 { font-size: 17px; color: var(--dark-text); }
   .tile p { color: var(--dark-muted); font-size: 14.5px; }
@@ -287,11 +294,7 @@
   .closing .more { font-size: 16px; margin-bottom: 18px; }
 
   @media (max-width: 900px) {
-    .vs { padding: 22px 16px 14px; }
-    .vs table { font-size: 14px; }
-    .vs th:not(:first-child), .vs td:not(:first-child) { width: 26%; }
-    .feature, .feature.narrow, .ba, .inside-points { grid-template-columns: 1fr; gap: 28px; }
-    .feature.narrow figure { justify-self: center; max-width: 240px; }
+    .feature, .ba, .inside-points { grid-template-columns: 1fr; gap: 28px; }
     .inside { padding: 22px 18px 6px; }
     .inside .tag { font-size: 22px; }
     .inside .tag.sub { font-size: 20px; }
@@ -337,9 +340,9 @@
     <a class="brand" href="#"><img src="images/icon.png" alt=""><span>Swing &amp; Sweet</span></a>
     <nav>
       <a href="#how">How it works</a>
+      <a href="#hear">Hear it</a>
       <a href="#leveling">Leveling</a>
       <a href="#restore">Restore</a>
-      <a href="#hear">Hear it</a>
       <a href="#player">The player</a>
       <a href="#getit">Get it</a>
       <a href="#questions">Questions</a>
@@ -351,24 +354,23 @@
 <div class="hero">
   <div class="wrap">
     <img class="icon" src="images/icon.png" width="96" height="96" alt="">
-    <p class="eyebrow">For Lindy Hop, Balboa and blues DJs, dance teachers and listeners · Mac</p>
-    <h1>Every record at one level, cleaned as it plays</h1>
-    <p class="lede">A worn 1920s 78 and a modern remaster in the same set: Swing &amp; Sweet brings them to
-      <strong>one level, from track to track and inside each one</strong>, takes the <strong>clicks, crackle and hiss</strong>
-      of worn records down while they play, and softens harsh brass. Play your own files in its DJ player, or
-      Spotify, Music or a browser. The aim is one mixer setting for the whole evening.</p>
+    <p class="eyebrow">For Lindy Hop, Balboa and blues DJs · Mac</p>
+    <h1>Old and new records at an even level</h1>
+    <p class="lede">Swing &amp; Sweet evens out the level between tracks and inside them, and takes down clicks, crackle
+      and hiss while the music plays. Use it with Spotify, Music or a browser, or play your own files in its
+      DJ player.</p>
     <p class="store"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 016 0"/></svg>Public beta on TestFlight · planned for the Mac App Store</p>
     <div class="buttons">
       <a class="btn primary" href="https://testflight.apple.com/join/RmZD1VRu">Get the beta on TestFlight</a>
-      <a class="btn ghost" href="#how">How it works</a>
+      <a class="btn ghost" href="#hear">Hear it</a>
     </div>
     <ul class="facts">
-      <li>Free 14-day trial</li>
-      <li>One purchase, no subscription</li>
-      <li>Nothing recorded</li>
+      <li>Free for 14 days, then one purchase</li>
+      <li>No subscription</li>
+      <li>No sound recorded or uploaded</li>
     </ul>
     <div class="stage">
-      <img class="window" src="images/panel.png" width="384" height="374" alt="The Swing &amp; Sweet front panel: Leveling, Room, Ambience, Restore, Limiter only, the meters and Volume">
+      <img class="window" src="images/panel.png?v=2" width="384" height="432" alt="The Swing &amp; Sweet front panel: Leveling, Room, Ambience, Restore with Denoise, Limiter only, the meters and Volume">
     </div>
   </div>
 </div>
@@ -379,8 +381,8 @@
 <section id="how" class="center">
   <p class="kicker">How it works</p>
   <h2>It works on the sound of the app you already use</h2>
-  <p class="intro">Your music app plays as usual. Swing &amp; Sweet takes its sound, processes it and sends it to
-    the output you choose. It needs no extra drivers: choose the app and press Power.</p>
+  <p class="intro">Your music app plays as usual. Swing &amp; Sweet takes its sound, processes it and sends it to the
+    output you choose. No extra drivers are needed.</p>
   <div class="chips">
     <span class="chip">Spotify</span>
     <span class="chip">Apple Music</span>
@@ -396,13 +398,83 @@
     venue's licences are for the DJ or the organiser to check.</p>
 </section>
 
+<!-- Hear it -->
+<section id="hear">
+  <p class="kicker">Hear it</p>
+  <h2>Eight old records, before and after</h2>
+  <p class="intro">Jazz and blues from 1917 to 1925, because records that old are free to share. Before is the file as it
+    is. After is how Swing &amp; Sweet plays it, at the settings it starts with. You can switch while it plays.</p>
+  <div class="listen">
+    <div class="records" role="group" aria-label="Recording">
+      <button type="button" aria-pressed="true" data-about="about-level" data-kind="jazz" data-shows="leveling" data-year="1925" data-before="audio/swing-level-before.mp3" data-after="audio/swing-level-after.mp3"><i>Leveling</i><b>Four records in a row</b><span>Jazz and blues, 1917–1925</span></button>
+      <button type="button" aria-pressed="false" data-about="about-indiana" data-kind="jazz" data-shows="hiss" data-year="1917" data-before="audio/indiana-1917-before.mp3" data-after="audio/indiana-1917-after.mp3"><i>Hiss</i><b>Indiana</b><span>Jazz, 1917</span></button>
+      <button type="button" aria-pressed="false" data-about="about-kate" data-kind="jazz" data-shows="crackle" data-year="1922" data-before="audio/sister-kate-1922-before.mp3" data-after="audio/sister-kate-1922-after.mp3"><i>Crackle</i><b>Sister Kate</b><span>Jazz, 1922</span></button>
+      <button type="button" aria-pressed="false" data-about="about-dogs" data-kind="blues" data-shows="voice" data-year="1924" data-before="audio/those-dogs-1924-before.mp3" data-after="audio/those-dogs-1924-after.mp3"><i>Voice</i><b>Those Dogs of Mine</b><span>Blues, 1924</span></button>
+      <button type="button" aria-pressed="false" data-about="about-muscle" data-kind="blues" data-shows="piano" data-year="1922" data-before="audio/muscle-shoals-1922-before.mp3" data-after="audio/muscle-shoals-1922-after.mp3"><i>Piano</i><b>Muscle Shoals Blues</b><span>Blues, 1922</span></button>
+      <button type="button" aria-pressed="false" data-about="about-charleston" data-kind="jazz" data-shows="soft and loud" data-year="1925" data-before="audio/charleston-1925-before.mp3" data-after="audio/charleston-1925-after.mp3"><i>Soft and loud</i><b>Charleston</b><span>Jazz, 1925</span></button>
+      <button type="button" aria-pressed="false" data-about="about-clarinet" data-kind="jazz" data-shows="denoise" data-year="1919" data-before="audio/clarinet-marmalade-1919-before.mp3" data-light="audio/clarinet-marmalade-1919-light.mp3" data-normal="audio/clarinet-marmalade-1919-normal.mp3" data-strong="audio/clarinet-marmalade-1919-strong.mp3"><i>Denoise</i><b>Clarinet Marmalade</b><span>Jazz, 1919</span></button>
+      <button type="button" aria-pressed="false" data-about="about-panama" data-kind="jazz" data-shows="restored copy" data-year="1922" data-before="audio/panama-1922-room-before.mp3" data-live="audio/panama-1922-room-live.mp3" data-restored="audio/panama-1922-room-restored.mp3"><i>Restored copy</i><b>Panama</b><span>Jazz, 1922</span></button>
+    </div>
+    <div class="row">
+      <button class="play" id="ab-play" type="button" aria-label="Play">
+        <svg id="ab-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+      <div class="switch" id="ab-versions" role="group" aria-label="Version"></div>
+      <div class="track" id="ab-track" role="slider" aria-label="Position" aria-valuemin="0" aria-valuemax="26" aria-valuenow="0" tabindex="0"><span id="ab-bar"></span></div>
+      <span class="time" id="ab-time" aria-live="off">0:00</span>
+    </div>
+
+    <div class="about" id="about-level">
+      <p class="who"><strong>Indiana</strong>, <strong>Muscle Shoals Blues</strong>, <strong>Sister Kate</strong> and <strong>Charleston</strong>, six seconds of each.</p>
+      <p>As files they are up to 15&nbsp;dB apart. After, about 4. Turn the volume down before you start: the first record is the loudest.</p>
+    </div>
+    <div class="about" id="about-indiana">
+      <p class="who"><strong>Indiana</strong>, by James F. Hanley. Original Dixieland Jazz Band, Columbia, 1917.</p>
+      <p>The hiss is about 13&nbsp;dB lower in the quiet parts.</p>
+    </div>
+    <div class="about" id="about-kate">
+      <p class="who"><strong>I Wish I Could Shimmy Like My Sister Kate</strong>, by A. J. Piron. The California Ramblers, Vocalion, 1922.</p>
+      <p>It crackles all the way through, about 50 clicks a second.</p>
+    </div>
+    <div class="about" id="about-dogs">
+      <p class="who"><strong>Those Dogs of Mine</strong>, by Ma Rainey. Ma Rainey with Lovie Austin and Her Blues Serenaders, Paramount, 1924.</p>
+      <p>A worn record with a voice. Some of the noise is left, so that the voice is kept.</p>
+    </div>
+    <div class="about" id="about-muscle">
+      <p class="who"><strong>Muscle Shoals Blues</strong>, by George W. Thomas. Fats Waller, piano, 1922, from a later reissue.</p>
+      <p>A quiet transfer of a solo piano. The hiss is about 11&nbsp;dB lower.</p>
+    </div>
+    <div class="about" id="about-charleston">
+      <p class="who"><strong>Charleston</strong>, by Cecil Mack and James P. Johnson. Six Black Diamonds, Banner, 1925.</p>
+      <p>The softer passages at the start and the end come up a little, 1 to 2&nbsp;dB.</p>
+    </div>
+    <div class="about" id="about-clarinet">
+      <p class="who"><strong>Clarinet Marmalade</strong>, by Larry Shields and Henry Ragas. Jim Europe's 369th Infantry Band, Pathé, 1919.</p>
+      <p>Denoise can be set to Light, Normal or Strong. Normal is where it starts. Strong takes the most noise and may take a little of the music with it.</p>
+    </div>
+    <div class="about" id="about-panama">
+      <p class="who"><strong>Panama</strong>, by William H. Tyers. Friars Society Orchestra, later the New Orleans Rhythm Kings, Gennett, 1922.</p>
+      <p>As it plays is the live cleaning. Restored copy was made ahead in the Restore Workshop.</p>
+    </div>
+    <p class="fine">The versions of a record are played equally loud, so that you compare the sound and not the volume. Only
+      Four records in a row keeps its levels.</p>
+    <p class="fine">Transfers by the Library of Congress: <a href="https://archive.org/details/loc-jukebox-656683-indiana">Indiana</a>. By the Great 78 Project:
+      <a href="https://archive.org/details/78_i-wish-i-could-shimmie-like-my-sister-kate_the-california-ramblers-a-j-piron_gbia0029995a">Sister Kate</a>,
+      <a href="https://archive.org/details/78_those-dogs-of-mine-famous-cornfield-blues_ma-rainey-lovie-austin-and-her-blues_gbia0377247a">Those Dogs of Mine</a>,
+      <a href="https://archive.org/details/78_muscle-shoals-blues_fats-waller_gbia0388856a">Muscle Shoals Blues</a>,
+      <a href="https://archive.org/details/78_charleston_six-black-diamonds-mack-johnson_gbia0406639a">Charleston</a>,
+      <a href="https://archive.org/details/78_clarinet-marmalade_jim-europes-band-shields-ragas_gbia0302341a">Clarinet Marmalade</a>,
+      <a href="https://archive.org/details/78_panama_friars-society-orchestra-tyers-husk-ohara_gbia0457373a">Panama</a>.
+      The recordings and the tunes are in the public domain.</p>
+  </div>
+</section>
+
 <!-- Leveling -->
 <section id="leveling">
   <p class="kicker">Leveling</p>
   <h2>A swing set spans ninety years of recording</h2>
-  <p class="intro">A 1925 Bessie Smith 78 and a modern remaster can be 10&nbsp;dB apart. Volume normalization
-    (ReplayGain, Sound Check) gives each track one setting. Swing &amp; Sweet does that as well, and then goes on
-    adjusting inside each track while it plays.</p>
+  <p class="intro">An old transfer and a modern remaster can be 10&nbsp;dB apart or more. ReplayGain and Sound Check give each
+    track one setting. Swing &amp; Sweet does that too, and then adjusts a little while the track plays.</p>
   <div class="ba">
     <div class="side before">
       <div class="label">As the files are</div>
@@ -422,27 +494,27 @@
         <text x="223" y="166" text-anchor="middle">1928</text><text x="272" y="166" text-anchor="middle">1941</text>
         <text x="321" y="166" text-anchor="middle">2008</text><text x="370" y="166" text-anchor="middle">1936</text>
       </svg>
-      <p class="note">Quiet transfers disappear in the room, and loud remasters are too loud.</p>
+      <p class="note">Quiet transfers are hard to hear, and loud remasters are too loud.</p>
     </div>
     <div class="side after">
       <div class="label">With Swing &amp; Sweet</div>
-      <h3>The same loudness from track to track</h3>
-      <svg viewBox="0 0 400 170" role="img" aria-label="The same eight tracks at an even loudness">
+      <h3>Much closer to one level</h3>
+      <svg viewBox="0 0 400 170" role="img" aria-label="The same eight tracks, much closer to one level">
         <line class="target" x1="0" y1="62" x2="400" y2="62"/>
-        <rect class="bar" x="8"   y="64" width="38" height="86" rx="5"/>
-        <rect class="bar" x="57"  y="60" width="38" height="90" rx="5"/>
-        <rect class="bar" x="106" y="63" width="38" height="87" rx="5"/>
-        <rect class="bar" x="155" y="61" width="38" height="89" rx="5"/>
-        <rect class="bar" x="204" y="66" width="38" height="84" rx="5"/>
-        <rect class="bar" x="253" y="62" width="38" height="88" rx="5"/>
-        <rect class="bar" x="302" y="60" width="38" height="90" rx="5"/>
-        <rect class="bar" x="351" y="64" width="38" height="86" rx="5"/>
+        <rect class="bar" x="8"   y="70" width="38" height="80" rx="5"/>
+        <rect class="bar" x="57"  y="58" width="38" height="92" rx="5"/>
+        <rect class="bar" x="106" y="66" width="38" height="84" rx="5"/>
+        <rect class="bar" x="155" y="53" width="38" height="97" rx="5"/>
+        <rect class="bar" x="204" y="72" width="38" height="78" rx="5"/>
+        <rect class="bar" x="253" y="61" width="38" height="89" rx="5"/>
+        <rect class="bar" x="302" y="52" width="38" height="98" rx="5"/>
+        <rect class="bar" x="351" y="68" width="38" height="82" rx="5"/>
         <text x="27" y="166" text-anchor="middle">1925</text><text x="76" y="166" text-anchor="middle">1956</text>
         <text x="125" y="166" text-anchor="middle">1938</text><text x="174" y="166" text-anchor="middle">2019</text>
         <text x="223" y="166" text-anchor="middle">1928</text><text x="272" y="166" text-anchor="middle">1941</text>
         <text x="321" y="166" text-anchor="middle">2008</text><text x="370" y="166" text-anchor="middle">1936</text>
       </svg>
-      <p class="note">One mixer setting can hold from a 1925 transfer to a 2019 remaster.</p>
+      <p class="note">At the default setting, about four fifths of the difference goes.</p>
     </div>
   </div>
 
@@ -457,7 +529,7 @@
         <span><i class="ln after"></i>With Swing &amp; Sweet</span>
       </div>
     </div>
-    <svg viewBox="0 0 800 230" role="img" aria-label="The loudness of one track over time: the quiet piano solo is lifted, the short break is left alone and the loud shout chorus is held back">
+    <svg viewBox="0 0 800 230" role="img" aria-label="The loudness of one track over time: the quiet piano solo is lifted, the short break is left alone and the loud shout chorus is turned down a little">
       <line class="target" x1="0" y1="92" x2="800" y2="92"/>
       <text class="axis" x="796" y="84" text-anchor="end">target</text>
       <rect class="zone" x="262" y="18" width="170" height="190" rx="8"/>
@@ -470,61 +542,35 @@
       <text class="tag" x="444" y="36" text-anchor="middle">Break</text>
       <text class="tag sub" x="444" y="58" text-anchor="middle">left alone</text>
       <text class="tag" x="550" y="136" text-anchor="middle">Shout chorus</text>
-      <text class="tag sub" x="550" y="158" text-anchor="middle">held back</text>
+      <text class="tag sub" x="550" y="158" text-anchor="middle">turned down</text>
       <text class="axis" x="40" y="226" text-anchor="middle">Intro</text>
       <text class="axis" x="173" y="226" text-anchor="middle">Ensemble</text>
       <text class="axis" x="690" y="226" text-anchor="middle">Last chorus</text>
     </svg>
     <div class="inside-points">
-      <div><h4>Quiet passages are lifted</h4><p>A soft piano solo or a muted trumpet is raised, so that it is heard
-        over a full floor.</p></div>
-      <div><h4>Loud passages are held back</h4><p>A shout chorus is brought down towards the rest of the
-        track.</p></div>
-      <div><h4>Breaks are left alone</h4><p>Breaks and stop-time are not lifted. Only the extremes are evened
-        out.</p></div>
+      <div><h4>Quiet passages come up</h4><p>A soft piano solo is raised a little, so that it is easier to hear over a full
+        floor.</p></div>
+      <div><h4>Loud passages come down</h4><p>A shout chorus is turned down a little. It is still the loudest part.</p></div>
+      <div><h4>Breaks are left alone</h4><p>A break or stop-time stays as silent as it was.</p></div>
     </div>
-    <p class="fine" style="margin-top:18px">The pictures in this section are illustrations, not measurements.</p>
+    <p class="fine" style="margin:18px 0 12px">The drawings show the idea. They are not measurements.</p>
   </div>
 
   <div class="feature solo">
     <div class="text">
-      <h3>How firmly is your choice</h3>
-      <p>Leveling goes from Soft, which keeps more of the difference between a quiet trio and a big band, to Strict,
-        which lifts quiet passages more.</p>
+      <h3>You choose how much</h3>
+      <p>Leveling goes from Soft to Strict. Soft keeps more of the difference between a quiet trio and a big band. Strict
+        evens out more.</p>
     </div>
     <div class="text">
       <ul>
-        <li><strong>Harsh brass and drums:</strong> a shrill trumpet section or a hard snare is softened, and only
-          while it is harsh.</li>
-        
-        <li><strong>A limiter for the peaks</strong> protects the PA. <em>Limiter only</em> gives one track just the
+        <li><strong>Harsh brass and drums</strong> are softened, only while they are harsh.</li>
+        <li><strong>A limiter</strong> catches the peaks before they reach the PA. <em>Limiter only</em> gives a track just the
           level match and the limiter.</li>
-        <li><strong>Track notes:</strong> after a track has played once, its next play starts at the right level and lifts a quiet solo
-          from its first note. For Spotify, Music and the player's own files.</li>
+        <li><strong>Track notes:</strong> after a track has played once, its next play starts at the right level. For Spotify,
+          Music and the player's own files.</li>
       </ul>
     </div>
-  </div>
-  <div class="listen" id="hear-levels">
-    <h3>Hear it as it plays: <span class="serif">Moonlight and Roses</span>, 1925</h3>
-    <p class="sub">Polla's Clover Gardens Orchestra on an Edison disc: a good record with a little hiss, the kind a DJ
-      plays every night. The file is 11&nbsp;dB under the evening's level; Swing &amp; Sweet brings it up and takes the
-      hiss down while it plays. You can switch while it plays.</p>
-    <div class="row">
-      <button class="play" id="lv-play" type="button" aria-label="Play">
-        <svg id="lv-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-      </button>
-      <div class="switch" role="group" aria-label="Version">
-        <button type="button" id="lv-before" aria-pressed="true">Before</button>
-        <button type="button" id="lv-after" aria-pressed="false">After</button>
-      </div>
-      <div class="track" id="lv-track" role="slider" aria-label="Position" aria-valuemin="0" aria-valuemax="28" aria-valuenow="0" tabindex="0"><span id="lv-bar"></span></div>
-      <span class="time" id="lv-time">0:00</span>
-    </div>
-    <div id="lv-clips" data-before="audio/moonlight-before.m4a" data-after="audio/moonlight-after.m4a" hidden></div>
-    <p class="fine">Before: the disc as it plays, transferred flat by the Great 78 Project (Internet Archive). After:
-      the same 28 seconds as Swing &amp; Sweet plays them in the room, at its default settings. Both at the same
-      loudness, so you hear the sound and not the volume. The recording (1925) and the tune (Ben Black and Neil
-      Moret) are in the public domain.</p>
   </div>
 </section>
 
@@ -532,74 +578,45 @@
 <section id="restore">
   <p class="kicker">Restore</p>
   <h2>Less noise from worn 78s</h2>
-  <p class="intro">Clicks, crackle and hiss are reduced: while you play, or ahead of the evening as new copies of
-    your most worn records.</p>
+  <p class="intro">Clicks, crackle and hiss are taken down while you play, or ahead of the evening as new copies of your most
+    worn records. A worn 78 still sounds like a 78.</p>
 
   <div class="feature flip">
-    <figure><img src="images/player-sound.jpg" width="508" height="378" alt="The Sound column with the lift, the quality grade and R for Restore"></figure>
+    <figure><img src="images/player-sound.jpg" width="508" height="378" loading="lazy" alt="The Sound column with the lift, the quality grade and R for Restore"></figure>
     <div class="text">
       <h3>While it plays</h3>
-      <p>A worn recording gets as much cleaning as it needs, and a clean one is left alone. Once a track is being
-        cleaned, it is cleaned to its end.</p>
-      <p>The player's library shows a grade for every file, from poor to good, and how much the room will lift it,
-        before you play it.</p>
+      <p>On Auto, a worn recording is cleaned and a clean one is left alone. This is decided once for each track.</p>
+      <p>Denoise sets how much of the noise goes: Light, Normal or Strong. Some is always left.</p>
+      <p>The player's library shows a grade for each file, from poor to good, and an R where Restore will clean it.</p>
     </div>
   </div>
 
   <div class="feature">
-    <figure><img src="images/workshop.jpg" width="760" height="520" alt="The Restore Workshop: a list of recordings, each with its verdict, the silence kept at the ends, the denoise and what happens while music plays"></figure>
+    <figure><img src="images/workshop.jpg?v=2" width="760" height="520" loading="lazy" alt="The Restore Workshop: a list of recordings, each with its verdict, the silence kept at the ends, the denoise and what happens while music plays"></figure>
     <div class="text">
       <h3>The Restore Workshop: new copies</h3>
-      <p>Add worn recordings or a whole folder. The workshop restores them in the background and saves each as a new
-        lossless file (Apple Lossless, or FLAC if you choose). Your originals are not changed.</p>
+      <p>Add worn recordings or a whole folder. The workshop makes a cleaned copy of each, as a new lossless file. Your
+        originals are not changed, and the player plays the copy in place of the original.</p>
       <ul>
-        <li><strong>Nothing to set.</strong> The strength is chosen for each recording. Where even the gentlest
-          setting would harm the music, no copy is written.</li>
-        <li><strong>Two ways to clean.</strong> A denoiser trained by machine learning on 78s, and a faster one
-          without machine learning that comes close. The workshop uses the better for each record; both run on your
-          Mac, and nothing is uploaded.</li>
-        <li><strong>In the player,</strong> the restored copy plays in place of the original.</li>
+        <li><strong>The strength is chosen for each recording.</strong> If even the gentlest setting would harm the music, no
+          copy is written.</li>
+        <li><strong>Hiss is taken out in one of two ways:</strong> by a model trained on the noise of real 78s, or by a classic
+          filter. The workshop tries both and keeps the better one. The model takes noise away. It adds no music.</li>
+        <li><strong>Everything runs on your Mac.</strong> Nothing is uploaded.</li>
       </ul>
     </div>
-  </div>
-
-  <div class="listen" id="hear">
-    <h3>Hear it: <span class="serif">Panama</span>, 1922</h3>
-    <p class="sub">The Friars Society Orchestra (the New Orleans Rhythm Kings) on a worn Gennett 78. The same 22 seconds
-      before and after the Restore Workshop. You can switch while it plays.</p>
-    <div class="row">
-      <button class="play" id="ab-play" type="button" aria-label="Play">
-        <svg id="ab-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-      </button>
-      <div class="switch" role="group" aria-label="Version">
-        <button type="button" id="ab-before" aria-pressed="true">Before</button>
-        <button type="button" id="ab-after" aria-pressed="false">After</button>
-      </div>
-      <div class="track" id="ab-track" role="slider" aria-label="Position" aria-valuemin="0" aria-valuemax="22" aria-valuenow="0" tabindex="0"><span id="ab-bar"></span></div>
-      <span class="time" id="ab-time">0:00</span>
-    </div>
-    <div id="ab-clips" data-before="audio/panama-before.m4a" data-after="audio/panama-after.m4a?v=2" hidden></div>
-    <p class="fine">Before: the disc as it plays, transferred flat by the Great 78 Project (Internet Archive). After: the
-      workshop's finished copy at its default settings. Both at the same loudness. The recording (1922) and the tune
-      (William H. Tyers, 1911) are in the public domain.</p>
   </div>
 </section>
 
 <!-- Room and track -->
 <section id="room">
   <p class="kicker">Other controls</p>
-  <h2>The room, one track, a dry recording</h2>
-  <div class="feature narrow">
-    <div class="text">
-      <ul>
-        <li><strong>Room adjusts the sound to the venue,</strong> from Padded through Neutral to Boomy: less bass in
-          a reverberant hall, more warmth and air in a damped room full of people.</li>
-        <li><strong>Vol-mem. sets one track a little higher or lower</strong> and remembers it. The next time the
-          track plays, in Spotify, Music or the player, it starts where you left it.</li>
-        <li><strong>Ambience</strong> adds a little room to a very dry recording.</li>
-      </ul>
-    </div>
-    <figure><img src="images/player-card.jpg?v=2" width="240" height="615" alt="The sound card with Room, Vol-mem. for this track and the master Volume"></figure>
+  <h2>For the room, and for one track</h2>
+  <div class="grid g2" style="margin-top:28px">
+    <div class="card"><h3>Room</h3><p>Fits the sound to the venue: less bass in a hall that rings, a little more warmth and air in a damped room.</p></div>
+    <div class="card"><h3>Vol-mem.</h3><p>Sets one track a little higher or lower, and remembers it for the next time it plays.</p></div>
+    <div class="card"><h3>Ambience</h3><p>Adds a little room to a very dry recording.</p></div>
+    <div class="card"><h3>Graphic EQ</h3><p>Nine bands, for the hall and the PA.</p></div>
   </div>
 </section>
 
@@ -610,21 +627,17 @@
   <div class="wrap">
     <section>
       <p class="kicker">The built-in player</p>
-      <h2>Or play the evening from your own files</h2>
-      <p class="intro">A player for social dancing, without decks or mixing. Each file starts at once and at its
-        level, and the pause between tracks is the length you set, counted from the music. Search, tags, BPM filters
-        and playlists. Your files are not changed.</p>
-      <img class="big" src="images/player.jpg?v=3" width="1440" height="800" alt="The player: the room's track, the library, Up Next, pre-listen and the sound card">
+      <h2>Or play your own files</h2>
+      <p class="intro">A player for social dancing, without decks or mixing. The pause between tracks is the length you set,
+        counted from the music. It has search, tags, BPM filters and playlists. Your files are not changed.</p>
+      <img class="big" src="images/player.jpg?v=4" width="1134" height="630" loading="lazy" alt="The player: the room's track, the library, Up Next, pre-listen and the sound card">
       <div class="tiles">
-        <div class="tile"><h3><span class="dot" style="background:#ff9424"></span>Up Next</h3><p>The next three
-          tracks, when the set ends, and its tempo curve. A small mark for the same artist twice in a row or a large
-          jump in tempo.</p></div>
-        <div class="tile"><h3><span class="dot" style="background:#4f8fff"></span>Pre-listen</h3><p>Any track in
-          Bluetooth or USB headphones while the room plays on, at about the level the room will give it.</p></div>
-        <div class="tile"><h3><span class="dot" style="background:#ff9424"></span>Swing BPM</h3><p>Tempo in the count
-          swing DJs use. An unsure value is marked, and TAP corrects it.</p></div>
-        <div class="tile"><h3><span class="dot" style="background:#ff9424"></span>Slower for class</h3><p>A track at
-          70 to 110&nbsp;% of its tempo with the pitch kept, to teach a step at an easier speed.</p></div>
+        <div class="tile"><h3><span class="dot" style="background:#ff9424"></span>Up Next</h3><p>The next tracks, when the set ends, and its tempo curve. A small mark shows the same artist twice in a row or a large jump in tempo.</p></div>
+        <div class="tile"><h3><span class="dot" style="background:#4f8fff"></span>Pre-listen</h3><p>Any track in Bluetooth or USB headphones while the room plays on.</p></div>
+        <div class="tile"><h3><span class="dot" style="background:#ff9424"></span>Swing BPM</h3><p>Tempo in the count swing DJs use. An unsure value is marked, and TAP corrects it.</p></div>
+        <div class="tile"><h3><span class="dot" style="background:#ff9424"></span>Slower for class</h3><p>A track at 70 to 110&nbsp;% of its tempo, at the same pitch.</p></div>
+        <div class="tile"><h3><span class="dot" style="background:#ff9424"></span>Pitch</h3><p>The player measures the A of each track. Where a transfer plays low or high, it offers a speed that brings A to 435, 440 or 452&nbsp;Hz. You decide.</p></div>
+        <div class="tile"><h3><span class="dot" style="background:#ff9424"></span>Large libraries</h3><p>Ten thousand files on the Mac's own disk are read in under a minute. Listening through them, for level and quality, can take a day or two in the background. You can play meanwhile.</p></div>
       </div>
     </section>
   </div>
@@ -637,12 +650,11 @@
   <p class="kicker">Get it</p>
   <h2>In public beta; planned for the Mac App Store</h2>
   <div class="price" style="margin-top:28px">
-    <div><p class="big">14 days free</p><p>You start the trial yourself, and everything works during it. It is checked only when you
-      press Power, so it does not stop music that is playing, and it does not turn into a purchase by itself.</p></div>
-    <div><p class="big">One purchase</p><p>After the trial, one purchase per Apple ID, for all your Macs. No
-      subscription, no account.</p></div>
-    <div><p class="big">What you need</p><p>A Mac with Apple silicon and macOS 14.2 or later. At a dance: a cable
-      from the headphone jack to a line input on the mixer.</p></div>
+    <div><p class="big">14 days free</p><p>Everything works during the trial. You start it yourself, and it does not turn into a
+      purchase by itself. If it ends while music plays, the music goes on.</p></div>
+    <div><p class="big">One purchase</p><p>One purchase per Apple ID, for all your Macs. No subscription, no account.</p></div>
+    <div><p class="big">What you need</p><p>A Mac with Apple silicon and macOS 14.2 or later, and a cable from the headphone jack
+      to the mixer.</p></div>
   </div>
   <p class="road-note"><b>The beta:</b> install Apple's free TestFlight app on your Mac and open
     <a href="https://testflight.apple.com/join/RmZD1VRu">the beta's link</a>. The 14-day trial works in the beta as it
@@ -656,44 +668,41 @@
   <div class="faq" style="margin-top:26px">
     <details>
       <summary>How is this different from ReplayGain or Sound Check?</summary>
-      <div><p>They give each track one volume setting. Swing &amp; Sweet does that too, and then adjusts while the
-        track plays: quiet passages are lifted, loud ones held back, harsh brass softened and the noise of worn 78s
-        reduced. It needs no scan first, so it also works on a browser's sound.</p></div>
+      <div><p>They give each track one volume setting. Swing &amp; Sweet does that too. It then adjusts a little while the
+        track plays, softens harsh brass and takes down the noise of worn 78s. It needs no scan first, so it also works on a
+        browser's sound.</p></div>
     </details>
     <details>
       <summary>Is the sound delayed?</summary>
-      <div><p>Yes, by 2.5 seconds: Swing &amp; Sweet listens that far ahead, so that it can turn a loud entry down
-        before it arrives. Pause, skip and seek in Spotify, Music and the built-in player are still heard within
-        about half a second; in other apps, 2.5&nbsp;s later. Swing &amp; Sweet's own Volume acts at once, and a
-        microphone on the mixer is not delayed.</p></div>
+      <div><p>Yes, by 2.5 seconds, so that it can hear a loud entry before you do. Pause, skip and seek in Spotify, Music and
+        the built-in player are still heard within about half a second; in other apps, 2.5&nbsp;seconds later. Swing &amp;
+        Sweet's own Volume acts at once, and a microphone on the mixer is not delayed.</p></div>
     </details>
     <details>
       <summary>What happens if the app stops during a dance?</summary>
-      <div><p>If Swing &amp; Sweet stops while you play from Spotify, Music or another app, that app plays on,
-        unprocessed, on the same output. The built-in player is part of the app: if it stops, the room goes quiet. Opened again, it
-        offers to go on from the same track, with the tracks that were in Up Next. Keep a reserve source on its own
-        mixer channel, as with any setup.</p></div>
+      <div><p>Spotify, Music or another app plays on, unprocessed, on the same output. The built-in player is part of
+        Swing &amp; Sweet, so with that the room goes quiet. Opened again, it offers to go on from the same track. Keep a
+        reserve source on its own mixer channel, as with any setup.</p></div>
     </details>
     <details>
       <summary>What does it not do?</summary>
-      <div><p>It cannot bring back what a recording never had: a worn 78 still sounds like a 78, with less noise.
-        It is not a mixing program; there are no decks and no beat matching. DJ programs can be chosen as a source
-        like any other app, but they have not been tested yet.</p></div>
+      <div><p>It cannot bring back what a recording never had. It is not a mixing program: there are no decks and no beat
+        matching. DJ programs can be chosen as a source like any other app, but they have not been tested yet.</p></div>
     </details>
     
     <details>
       <summary>Does it record or upload my music?</summary>
-      <div><p>No. It holds a few seconds of sound in memory to process it; no sound is saved or uploaded, and there
-        is no account, no analytics and no tracking. macOS still asks for <em>System Audio Recording</em>: that is
-        Apple's name for any access to another app's sound, whether or not it is saved.</p></div>
+      <div><p>No. It holds a few seconds of sound in memory to process it. There is no account, no analytics and no tracking.
+        macOS asks for <em>System Audio Recording</em>, which is Apple's name for any access to another app's sound, saved or
+        not.</p></div>
     </details>
   </div>
 </section>
 
 <div class="closing" id="beta">
   <h2>Get in touch</h2>
-  <p>Write to Christian Melby Bjørn, who makes Swing &amp; Sweet: what works on your floor, what does not, and the
-    records that still sound wrong.</p>
+  <p>Write to Christian Melby Bjørn, who makes Swing &amp; Sweet, about what works, what does not, and records that still
+    sound wrong.</p>
   <div class="buttons">
     <a class="btn ghost" href="mailto:christianmb@gmail.com?subject=Swing%20%26%20Sweet">Get in touch</a>
     <a class="btn ghost" href="https://cmbjorn.github.io/swing-and-sweet-privacy/support.html">Support and guide</a>
@@ -712,49 +721,72 @@
 
 <script>
 (function () {
-  var players = [];  // one plays at a time
-  function player(p) {
-  // Before and after: both clips are decoded once and played from the same instant through two gains, so a switch is
-  // in place and sample-exact in every browser (two <audio> elements drifted and kept seeking in Safari: silence).
-  var clips = document.getElementById(p + '-clips');
-  if (!clips) return;
-  players.push(function () { if (playing) stop(); });
-  var play = document.getElementById(p + '-play'), icon = document.getElementById(p + '-icon');
-  var before = document.getElementById(p + '-before'), after = document.getElementById(p + '-after');
-  var bar = document.getElementById(p + '-bar'), track = document.getElementById(p + '-track'), time = document.getElementById(p + '-time');
+  // Eight recordings, two to four versions each. The clips of a recording are decoded once and played from the same instant
+  // through a gain each, so a switch is in place and sample-exact in every browser (two <audio> elements drifted and kept
+  // seeking in Safari: silence). Another recording's clips are fetched when it is played, and only one's are kept.
+  // The same script is in home.html and tango.html (T410d).
+  var records = Array.prototype.slice.call(document.querySelectorAll('.records button'));
+  if (!records.length) return;
+  var KEYS = ['before', 'after', 'light', 'normal', 'strong', 'live', 'restored'];
+  var NAMES = ['Before', 'After', 'Light', 'Normal', 'Strong', 'As it plays', 'Restored copy'];
+  var switcher = document.getElementById('ab-versions'), versions = [];
+  var play = document.getElementById('ab-play'), icon = document.getElementById('ab-icon');
+  var bar = document.getElementById('ab-bar'), track = document.getElementById('ab-track'), time = document.getElementById('ab-time');
   var PLAY = 'M8 5v14l11-7z', PAUSE = 'M7 5h4v14H7zM13 5h4v14h-4z';
   var Ctx = window.AudioContext || window.webkitAudioContext;
-  var ctx = null, buffers = null, loading = null, sources = null, gains = null;
-  var playing = false, afterOn = false, offset = 0, startedAt = 0, duration = Number(track.getAttribute('aria-valuemax'));
+  var ctx = null, buffers = null, loaded = -1, sources = null, gains = null;
+  var record = 0, version = 0, wanted = 0;  // `wanted` counts the presses: a clip that arrives late is not played
+  var playing = false, starting = false, offset = 0, startedAt = 0, duration = 26;
 
   function decode(data) {
     return new Promise(function (resolve, reject) { ctx.decodeAudioData(data, resolve, reject); });
   }
-  function load() {
-    if (buffers) return Promise.resolve();
-    if (!loading) {
-      loading = Promise.all([clips.dataset.before, clips.dataset.after].map(function (url) {
-        return fetch(url).then(function (r) { return r.arrayBuffer(); }).then(decode);
-      })).then(function (bs) { buffers = bs; duration = Math.min(bs[0].duration, bs[1].duration); });
-    }
-    return loading;
+  function kept(which) {
+    return KEYS.filter(function (k) { return records[which].dataset[k]; });
+  }
+  function load(which) {
+    if (loaded === which) return Promise.resolve();
+    return Promise.all(kept(which).map(function (k) {
+      return fetch(records[which].dataset[k]).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return r.arrayBuffer();
+      }).then(decode);
+    })).then(function (bs) {
+      if (which !== record) return;
+      buffers = bs;
+      loaded = which;
+      duration = Math.min.apply(null, bs.map(function (b) { return b.duration; }));
+      track.setAttribute('aria-valuemax', String(Math.round(duration)));
+    });
   }
   function position() {
-    return playing ? Math.min(duration, ctx.currentTime - startedAt) : offset;
+    return playing ? Math.max(0, Math.min(duration, ctx.currentTime - startedAt)) : offset;
   }
   function setIcon() {
     icon.innerHTML = '<path d="' + (playing ? PAUSE : PLAY) + '"/>';
     play.setAttribute('aria-label', playing ? 'Pause' : 'Play');
   }
-  function show(on) {
-    afterOn = on;
-    before.setAttribute('aria-pressed', String(!on));
-    after.setAttribute('aria-pressed', String(on));
-    if (gains) {
-      var t = ctx.currentTime;
-      gains[0].gain.setTargetAtTime(on ? 0 : 1, t, 0.005);
-      gains[1].gain.setTargetAtTime(on ? 1 : 0, t, 0.005);
-    }
+  function press(buttons, which) {
+    buttons.forEach(function (b, i) { b.setAttribute('aria-pressed', String(i === which)); });
+  }
+  function choose(which) {
+    version = which;
+    press(versions, which);
+    if (gains) gains.forEach(function (g, i) { g.gain.setTargetAtTime(i === which ? 1 : 0, ctx.currentTime, 0.005); });
+  }
+  function offer() {  // the versions this recording has; Before stays Before, else the first of the others
+    var keys = kept(record);
+    version = version === 0 ? 0 : 1;
+    switcher.textContent = '';
+    versions = keys.map(function (k, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = NAMES[KEYS.indexOf(k)];
+      b.addEventListener('click', function () { choose(i); });
+      switcher.appendChild(b);
+      return b;
+    });
+    press(versions, version);
   }
   function halt() {
     if (sources) sources.forEach(function (s) { s.onended = null; try { s.stop(); } catch (e) {} });
@@ -763,34 +795,54 @@
   function start() {
     if (!ctx) ctx = new Ctx();  // made in the click, so the browser lets it sound
     if (ctx.state === 'suspended') ctx.resume();
-    play.disabled = true;
-    load().then(function () {
-      play.disabled = false;
+    var mine = ++wanted, which = record;
+    starting = true;
+    if (loaded !== which) time.textContent = 'loading';
+    load(which).then(function () {
+      if (mine !== wanted || which !== record) return;
       halt();
       if (offset >= duration - 0.05) offset = 0;
-      gains = [ctx.createGain(), ctx.createGain()];
-      gains[0].gain.value = afterOn ? 0 : 1;
-      gains[1].gain.value = afterOn ? 1 : 0;
       var at = ctx.currentTime + 0.05;
+      gains = buffers.map(function (buffer, i) {
+        var g = ctx.createGain();
+        g.gain.value = i === version ? 1 : 0;
+        g.connect(ctx.destination);
+        return g;
+      });
       sources = buffers.map(function (buffer, i) {
         var s = ctx.createBufferSource();
         s.buffer = buffer;
         s.connect(gains[i]);
-        gains[i].connect(ctx.destination);
         s.start(at, offset);
         return s;
       });
       sources[0].onended = function () { playing = false; offset = 0; halt(); setIcon(); draw(); };
       startedAt = at - offset;
       playing = true;
+      starting = false;
       setIcon();
-    }).catch(function () { play.disabled = false; time.textContent = 'could not load'; });
+      draw();
+    }).catch(function () { if (mine === wanted) { starting = false; time.textContent = 'could not load'; } });
   }
   function stop() {
+    wanted += 1;
     offset = position();
-    playing = false;
+    playing = starting = false;
     halt();
     setIcon();
+  }
+  function pick(which) {
+    if (which === record) return;
+    var go = playing || starting;
+    stop();
+    record = which;
+    offset = 0;
+    gains = null;
+    press(records, which);
+    offer();
+    records.forEach(function (r, i) { document.getElementById(r.dataset.about).hidden = i !== which; });
+    draw();
+    if (go) start();
   }
   function seek(fraction) {
     offset = Math.max(0, Math.min(1, fraction)) * duration;
@@ -802,13 +854,8 @@
     track.setAttribute('aria-valuenow', String(Math.round(t)));
     time.textContent = Math.floor(t / 60) + ':' + ('0' + Math.floor(t % 60)).slice(-2);
   }
-  play.addEventListener('click', function () {
-    if (playing) { stop(); return; }
-    players.forEach(function (halt) { halt(); });
-    start();
-  });
-  before.addEventListener('click', function () { show(false); });
-  after.addEventListener('click', function () { show(true); });
+  play.addEventListener('click', function () { if (playing || starting) { stop(); draw(); } else start(); });
+  records.forEach(function (b, i) { b.addEventListener('click', function () { pick(i); }); });
   track.addEventListener('click', function (e) {
     var r = track.getBoundingClientRect();
     seek((e.clientX - r.left) / r.width);
@@ -818,11 +865,9 @@
     if (e.key === 'ArrowLeft') seek((position() - 2) / duration);
   });
   setInterval(function () { if (playing) draw(); }, 100);
+  records.forEach(function (r, i) { document.getElementById(r.dataset.about).hidden = i !== 0; });
+  offer();
   if (!Ctx || !window.fetch || !window.Promise) { play.disabled = true; time.textContent = 'not supported'; }
-  show(false);
-  }
-  player('ab');
-  player('lv');
 })();
 </script>
 </body>
